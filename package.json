@@ -2,6 +2,9 @@
   "name": "web3-observability-backend",
   "version": "0.1.0",
   "description": "Web3 on-chain observability backend",
+  "engines": {
+    "node": ">=20"
+  },
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",

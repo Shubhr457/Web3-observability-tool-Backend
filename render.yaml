@@ -1,0 +1,18 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# After connecting the repo, set MONGODB_URI and (optionally) RPC_WSS_URL in the dashboard.
+
+services:
+  - type: web
+    name: web3-observability-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: RPC_WSS_URL
+        sync: false

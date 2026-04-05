@@ -15,7 +15,7 @@ import { startAlertEngine, stopAlertEngine }            from './services/alert-e
 import { ContractModel }                                from './models/contract.model';
 
 const app  = express();
-const PORT = process.env.PORT ?? 3001;
+const PORT = parseInt(process.env.PORT ?? '3001', 10);
 
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
@@ -52,8 +52,8 @@ async function bootstrap(): Promise<void> {
 
   startAlertEngine();
 
-  app.listen(PORT, () => {
-    console.log(`[API] Web3 Observability running → http://localhost:${PORT}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`[API] Web3 Observability listening on port ${PORT}`);
   });
 }
 
